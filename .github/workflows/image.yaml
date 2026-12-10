@@ -1,0 +1,36 @@
+name: Image Build
+
+# Builds the web-builder image (Containerfile + compose.yaml) and pushes it to ghcr.io/sandclaw-ai/web-builder.
+# A tag that is already published is not rebuilt: a change that should ship bumps the version in compose.yaml.
+# No webhook: nothing runs this image; the site images pull it when they are built.
+# After the first push the package needs a Write grant for this repository ("Manage Actions access"),
+# and "Read" for the site repositories (or the package public).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Containerfile"
+      - "compose.yaml"
+      - "tools/build-and-push.sh"
+      - ".github/workflows/image.yaml"
+  workflow_dispatch:
+
+jobs:
+  Image-Build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      # v4, hash-pinned for security
+      - name: "Check out code from git repository"
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
+      - name: "Build OCI image with Docker Compose and push it"
+        env:
+          CI_REGISTRY_USER: "${{ github.actor }}"
+          CI_REGISTRY_TOKEN: "${{ github.token }}"
+          CI_COMMIT_ID: "${{ github.sha }}"
+        run: tools/build-and-push.sh

@@ -1,0 +1,10 @@
+= web-builder
+
+Node and pnpm in a container, for building web images and for running node tooling without a local Node install.
+
+* Image: `ghcr.io/sandclaw-ai/web-builder`. Name and version are defined in `compose.yaml` only.
+* Used by `use.sandclaw.ai` and `run.sandclaw.ai`: as the build stage of their `Containerfile`, and by their `tools/node.sh` for local work.
+* `/work` is the working directory; `HOME` is `/tmp`, so the image also runs with `--user <uid>:<gid>`.
+* Build locally: `docker compose build`. CI pushes it on a push to `main`; a published tag is never rebuilt, so bump the version in `compose.yaml` for a change.
+* Conventions: `Containerfile` and `compose.yaml`, pinned base image with digest, OCI labels, one place for the version.
+* License: MIT, see `LICENSE`.

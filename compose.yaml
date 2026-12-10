@@ -1,0 +1,17 @@
+# Build-time definition of the image: the single source of its name and version.
+# Bump the version with every change that should ship: a published tag is never rebuilt.
+services:
+  web-builder:
+    image: "web-builder:0.1.0"
+    build:
+      context: .
+      dockerfile: Containerfile
+      args:
+        WEB_BUILDER_IMAGE_VERSION: "0.1.0"
+        # node 26 on Alpine (registry lookup, 2026-12-10)
+        NODE_IMAGE: "docker.io/library/node:26.15.0-alpine"
+        # yamllint disable-line rule:line-length
+        NODE_DIGEST: "sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e"
+        PNPM_VERSION: "12.25.1"
+      platforms:
+        - linux/amd64
