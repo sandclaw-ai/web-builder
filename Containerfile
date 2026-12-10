@@ -15,8 +15,8 @@ ARG         PNPM_VERSION
 # CI-injected dynamic labels (see tools/build-and-push.sh); empty on local builds.
 ARG         CI_CREATED=""
 ARG         CI_REVISION=""
-LABEL       org.opencontainers.image.authors="Calpano"
-LABEL       org.opencontainers.image.vendor="Calpano"
+LABEL       org.opencontainers.image.authors="Sandclaw Team"
+LABEL       org.opencontainers.image.vendor="IT-Beratung Dr. Max Völkel"
 LABEL       org.opencontainers.image.licenses="MIT"
 LABEL       org.opencontainers.image.title="web-builder"
 LABEL       org.opencontainers.image.description="Node and pnpm for building web images and running node tooling in a container"
