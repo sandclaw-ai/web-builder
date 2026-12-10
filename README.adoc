@@ -8,3 +8,4 @@ Node and pnpm in a container, for building web images and for running node tooli
 * Build locally: `docker compose build`. CI pushes it on a push to `main`; a published tag is never rebuilt, so bump the version in `compose.yaml` for a change.
 * Conventions: `Containerfile` and `compose.yaml`, pinned base image with digest, OCI labels, one place for the version.
 * License: MIT, see `LICENSE`.
+* Public: the repository and, once its visibility is switched in the package settings, the image.

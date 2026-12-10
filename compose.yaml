@@ -2,12 +2,12 @@
 # Bump the version with every change that should ship: a published tag is never rebuilt.
 services:
   web-builder:
-    image: "web-builder:0.1.1"
+    image: "web-builder:0.1.2"
     build:
       context: .
       dockerfile: Containerfile
       args:
-        WEB_BUILDER_IMAGE_VERSION: "0.1.1"
+        WEB_BUILDER_IMAGE_VERSION: "0.1.2"
         # node 26 on Alpine (registry lookup, 2026-12-10)
         NODE_IMAGE: "docker.io/library/node:26.15.0-alpine"
         # yamllint disable-line rule:line-length
